@@ -10,6 +10,8 @@ import {MatToolbarModule} from '@angular/material/toolbar';
 import { FooterComponent } from './footer/footer.component';
 import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
+import { HeaderComponent } from './header/header.component';
+import {MatButtonModule} from '@angular/material/button';
 
 
 registerLocaleData(localeEs);
@@ -17,7 +19,8 @@ registerLocaleData(localeEs);
 @NgModule({
   declarations: [
     AppComponent,
-    FooterComponent
+    FooterComponent,
+    HeaderComponent
   ],
   imports: [
     BrowserModule,
@@ -25,7 +28,8 @@ registerLocaleData(localeEs);
     CustomModuleModule,
     BrowserAnimationsModule,
     MatIconModule, MatMenuModule,
-    MatToolbarModule
+    MatToolbarModule,
+    MatButtonModule
   ],
   providers: [],
   bootstrap: [AppComponent]
