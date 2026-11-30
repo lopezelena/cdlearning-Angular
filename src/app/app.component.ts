@@ -6,5 +6,18 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'cdappmazingapp';
+  title = 'CampusDual';
+  number!: number;
+  arrNum: number[] = [1, 2, 3, 4, 5]
+  date: Date = new Date();
+
+  sumNum(a: number, b: number): number{
+    this.number = a;
+    return a + b;
+  }
+
+  showValue(value:number){
+    console.log(value);
+  }
+
 }
