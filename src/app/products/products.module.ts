@@ -9,12 +9,15 @@ import { ProductsNewComponent } from './products-new/products-new.component';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
+import { ProductsDetailComponent } from './products-detail/products-detail.component';
 
 
 @NgModule({
   declarations: [
     ProductsHomeComponent,
-    ProductsNewComponent
+    ProductsNewComponent,
+    ProductsDetailComponent
   ],
   imports: [
     CommonModule,
@@ -23,7 +26,8 @@ import { MatInputModule } from '@angular/material/input';
     MatButtonModule,
     MatFormFieldModule,
     FormsModule,
-    MatInputModule
+    MatInputModule,
+    MatIconModule
   ]
 })
 export class ProductsModule { }

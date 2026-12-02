@@ -9,7 +9,7 @@ import { ElementsService, PeriodicElement } from 'src/app/elements.service';
 })
 export class ProductsHomeComponent {
   dataSource: PeriodicElement[] = [];
-  displayedColumns: string[] = ['position', 'name', 'weight' ,'symbol'];
+  displayedColumns: string[] = ['position', 'name', 'weight' ,'symbol', 'actions'];
 
   constructor(private elementService: ElementsService){
   }
@@ -33,6 +33,14 @@ export class ProductsHomeComponent {
 
   addFakeElement(){
     this.elementService.addFakeElement()
+  }
+
+  initTable(){
+    this.elementService.initElements();
+  }
+
+  deleteElement(id: Number){
+   this.elementService.deleteElement(id)
   }
 
 }

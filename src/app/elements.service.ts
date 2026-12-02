@@ -75,4 +75,28 @@ export class ElementsService {
       }
     ]);
   }
+
+
+  updateElement(item: PeriodicElement){
+    let items = this.elements.getValue();
+    let pos = items.findIndex( element => element.position === item.position);
+    if (pos === -1){
+      console.log("Element not foud", item.position);
+      return;
+    }
+    items.splice(pos, 1, item);
+    this.elements.next(items);
+  }
+
+  deleteElement(value: Number){
+    let items = this.elements.getValue();
+    let pos = items.findIndex( element => element.position === value);
+    if (pos === -1){
+      console.log("Element to delete not foud", value);
+      return;
+    }
+    items.splice(pos, 1);
+    this.elements.next(items);
+  }
+
 }
