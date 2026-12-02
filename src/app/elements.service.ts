@@ -49,12 +49,16 @@ export class ElementsService {
     this.elements.next([])
   }
 
+  private nextPosition(current: PeriodicElement[]): number {
+    return current.reduce((max, element) => Math.max(max, element.position), 0) + 1;
+  }
+
   addElement(element: PeriodicElement) {   
     const current = this.elements.getValue();
     this.elements.next([
       ...current,
       {
-        position: current.length + 1,
+        position: this.nextPosition(current),
         name: element.name,
         weight: element.weight,
         symbol: element.symbol
@@ -65,13 +69,14 @@ export class ElementsService {
 
   addFakeElement() {
     const current = this.elements.getValue();
+    const position = this.nextPosition(current);
     this.elements.next([
       ...current,
       {
-        position: current.length + 1,
-        name: 'Element ' + (current.length + 1),
+        position: position,
+        name: 'Element ' + position,
         weight: Number((Math.random() * (100 - 1) + 1).toFixed(4)),
-        symbol: 'E' + (current.length + 1)
+        symbol: 'E' + position
       }
     ]);
   }
@@ -89,7 +94,7 @@ export class ElementsService {
   }
 
   deleteElement(value: Number){
-    let items = this.elements.getValue();
+    let items = [...this.elements.getValue()];
     let pos = items.findIndex( element => element.position === value);
     if (pos === -1){
       console.log("Element to delete not foud", value);
