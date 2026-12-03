@@ -23,7 +23,7 @@ export class SupermarketHomeComponent implements OnInit{
   }
 
   deleteProduct(id: number){
-
+    this.supermarketService.deleteProduct(id).subscribe(() => this.loadProducts())
   }
 
 }

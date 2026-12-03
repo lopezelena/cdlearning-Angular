@@ -6,20 +6,31 @@ import { SupermarketHomeComponent } from './supermarket-home/supermarket-home.co
 
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { FormsModule } from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
-import { SupermarketAddComponent } from './supermarket-add/supermarket-add.component';
+
+
+import { SupermarketNewComponent } from './supermarket-new/supermarket-new.component';
+import { SupermarketDetailComponent } from './supermarket-detail/supermarket-detail.component';
+
 
 
 @NgModule({
   declarations: [
     SupermarketHomeComponent,
-    SupermarketAddComponent
+    SupermarketNewComponent,
+    SupermarketDetailComponent
   ],
   imports: [
     CommonModule,
     SupermarketRoutingModule,
     MatTableModule,
     MatButtonModule,
+    MatFormFieldModule,
+    FormsModule,
+    MatInputModule,
     MatIconModule
   ]
 })
