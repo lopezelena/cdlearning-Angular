@@ -1,0 +1,10 @@
+.btn-group{
+    display: flex;
+    margin: 16px;
+    gap: 8px;
+}
+
+.action-group {
+    display: flex;
+    gap: 8px
+}
